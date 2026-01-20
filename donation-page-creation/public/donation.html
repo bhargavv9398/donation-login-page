@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Project 11</title>
+    <style>
+        /* ============================================
+           BASIC STYLES & RESET
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ============================================
+           CONTAINER & LAYOUT
+           ============================================ */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        /* Animation for page load */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           FORM STYLES
+           ============================================ */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background-color: #f8fbff;
+        }
+
+        input::placeholder {
+            color: #bdc3c7;
+        }
+
+        /* ============================================
+           BUTTON STYLES
+           ============================================ */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-donate {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .btn-donate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-donate:active {
+            transform: translateY(0);
+        }
+
+        .btn-reset {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-reset:hover {
+            background: #d5dbdb;
+        }
+
+        /* ============================================
+           MESSAGE STYLES
+           ============================================ */
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+           DONATIONS LIST
+           ============================================ */
+        .donations-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .donations-section h2 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .donations-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .donation-item {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3498db;
+            font-size: 13px;
+        }
+
+        .donation-item p {
+            margin: 4px 0;
+            color: #2c3e50;
+        }
+
+        .donation-item strong {
+            color: #3498db;
+        }
+
+        .no-donations {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Donation Project 11</h1>
+            <p>Support our cause with your generous donation</p>
+        </div>
+
+        <!-- Donation Form -->
+        <form id="donationForm">
+            <!-- Full Name Input -->
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input 
+                    type="text" 
+                    id="fullName" 
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <!-- Phone Number Input -->
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input 
+                    type="tel" 
+                    id="phone" 
+                    placeholder="Enter your phone number"
+                    required
+                >
+            </div>
+
+            <!-- Email Address Input -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="Enter your email address"
+                    required
+                >
+            </div>
+
+            <!-- Donation Amount Input -->
+            <div class="form-group">
+                <label for="amount">Donation Amount ($)</label>
+                <input 
+                    type="number" 
+                    id="amount" 
+                    placeholder="Enter donation amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="submit" class="btn-donate">Donate Now</button>
+                <button type="reset" class="btn-reset">Clear</button>
+            </div>
+
+            <!-- Success/Error Message -->
+            <div id="message" class="message"></div>
+        </form>
+
+        <!-- Donations List Section -->
+        <div class="donations-section" id="donationsSection" style="display: none;">
+            <h2>Recent Donations</h2>
+            <div id="donationsList" class="donations-list">
+                <div class="no-donations">No donations yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // DONATION FORM HANDLER
+        // ============================================
+
+        const donationForm = document.getElementById('donationForm');
+        const messageDiv = document.getElementById('message');
+        const donationsSection = document.getElementById('donationsSection');
+        const donationsList = document.getElementById('donationsList');
+
+        // Initialize: Load donations from localStorage on page load
+        loadDonations();
+
+        // Form submission handler
+        donationForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default form submission
+
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const amount = document.getElementById('amount').value.trim();
+
+            // Validate form data
+            if (!validateForm(fullName, phone, email, amount)) {
+                return; // Stop if validation fails
+            }
+
+            // Create donation object
+            const donation = {
+                id: Date.now(), // Unique ID using timestamp
+                fullName: fullName,
+                phone: phone,
+                email: email,
+                amount: parseFloat(amount),
+                date: new Date().toLocaleString()
+            };
+
+            // Save to localStorage
+            saveDonation(donation);
+
+            // Display success message
+            showMessage('Thank you! Your donation has been recorded successfully.', 'success');
+
+            // Reset form
+            donationForm.reset();
+
+            // Reload donations list
+            loadDonations();
+
+            // Auto-hide message after 4 seconds
+            setTimeout(() => {
+                messageDiv.classList.remove('success', 'error');
+                messageDiv.textContent = '';
+            }, 4000);
+        });
+
+        // ============================================
+        // VALIDATION FUNCTION
+        // ============================================
+        function validateForm(fullName, phone, email, amount) {
+            // Check if all fields are filled
+            if (!fullName || !phone || !email || !amount) {
+                showMessage('Please fill in all fields.', 'error');
+                return false;
+            }
+
+            // Validate full name (at least 2 characters)
+            if (fullName.length < 2) {
+                showMessage('Please enter a valid full name.', 'error');
+                return false;
+            }
+
+            // Validate phone number (basic validation)
+            const phoneRegex = /^\d{10,15}$/;
+            if (!phoneRegex.test(phone.replace(/\D/g, ''))) {
+                showMessage('Please enter a valid phone number.', 'error');
+                return false;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Please enter a valid email address.', 'error');
+                return false;
+            }
+
+            // Validate donation amount (must be positive number)
+            if (isNaN(amount) || parseFloat(amount) <= 0) {
+                showMessage('Please enter a valid donation amount.', 'error');
+                return false;
+            }
+
+            return true; // All validations passed
+        }
+
+        // ============================================
+        // STORAGE FUNCTIONS
+        // ============================================
+
+        // Save donation to localStorage
+        function saveDonation(donation) {
+            // Get existing donations from localStorage
+            let donations = JSON.parse(localStorage.getItem('donations')) || [];
+
+            // Add new donation to array
+            donations.push(donation);
+
+            // Save updated array back to localStorage
+            localStorage.setItem('donations', JSON.stringify(donations));
+        }
+
+        // Load and display donations from localStorage
+        function loadDonations() {
+            // Get donations from localStorage
+            const donations = JSON.parse(localStorage.getItem('donations')) || [];
+
+            if (donations.length === 0) {
+                // Hide donations section if no donations
+                donationsSection.style.display = 'none';
+                return;
+            }
+
+            // Show donations section
+            donationsSection.style.display = 'block';
+
+            // Clear previous list
+            donationsList.innerHTML = '';
+
+            // Display each donation
+            donations.forEach(donation => {
+                const donationItem = document.createElement('div');
+                donationItem.className = 'donation-item';
+                donationItem.innerHTML = `
+                    <p><strong>Name:</strong> ${sanitizeHTML(donation.fullName)}</p>
+                    <p><strong>Amount:</strong> $${donation.amount.toFixed(2)}</p>
+                    <p><strong>Date:</strong> ${donation.date}</p>
+                `;
+                donationsList.appendChild(donationItem);
+            });
+        }
+
+        // ============================================
+        // MESSAGE DISPLAY FUNCTION
+        // ============================================
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = 'message ' + type;
+        }
+
+        // ============================================
+        // SECURITY FUNCTION
+        // ============================================
+        // Sanitize HTML to prevent XSS attacks
+        function sanitizeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
